@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Berpikir Komputasional - Kelas X</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-link.active {
+            color: #0ea5e9;
+            font-weight: 600;
+            border-bottom: 2px solid #0ea5e9;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Quiz Radio Buttons */
+        input[type="radio"]:checked + label {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-cyan-200 selection:text-cyan-900">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-800">KKA X</span>
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#pengantar" class="nav-link text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Materi Dasar</a>
+                    <a href="#integrasi-ai" class="nav-link text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Integrasi AI</a>
+                    <a href="#latihan" class="nav-link text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Latihan</a>
+                    <a href="#refleksi" class="nav-link text-slate-600 hover:text-cyan-600 px-3 py-2 text-sm font-medium transition-colors">Refleksi</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-slate-900 focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 shadow-lg absolute w-full">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#pengantar" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-cyan-600 hover:bg-cyan-50">Materi Dasar</a>
+                <a href="#integrasi-ai" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-cyan-600 hover:bg-cyan-50">Integrasi AI</a>
+                <a href="#latihan" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-cyan-600 hover:bg-cyan-50">Latihan</a>
+                <a href="#refleksi" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-cyan-600 hover:bg-cyan-50">Refleksi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-28 pb-16 hero-pattern min-h-[60vh] flex items-center relative overflow-hidden">
+        <div class="absolute top-20 right-10 w-64 h-64 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-40 -left-10 w-72 h-72 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="inline-block py-1 px-3 rounded-full bg-cyan-100 text-cyan-700 text-sm font-semibold mb-4 border border-cyan-200">
+                    Bab 1 - Kelas X
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6">
+                    <span class="block text-slate-800">Berpikir Sistematis,</span>
+                    <span class="block gradient-text mt-2">Berpikir Komputasional</span>
+                </h1>
+                <p class="mt-4 text-lg md:text-xl text-slate-600 leading-relaxed mb-8">
+                    Menyelesaikan masalah kompleks dalam kehidupan sehari-hari dengan cara yang terstruktur, efisien, dan mengintegrasikan Kecerdasan Artifisial (AI).
+                </p>
+                <div class="flex justify-center gap-4">
+                    <a href="#pengantar" class="bg-cyan-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-cyan-700 transition-colors shadow-lg shadow-cyan-500/30 flex items-center gap-2">
+                        Mulai Belajar <i class="fas fa-arrow-down text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        
+        <!-- Section 1: Pengantar & Pilar CT -->
+        <section id="pengantar" class="scroll-mt-24 mb-24">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-cyan-100 flex items-center justify-center text-cyan-600 shadow-sm border border-cyan-200">
+                    <i class="fas fa-lightbulb text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800">Menyelesaikan Masalah Kompleks</h2>
+            </div>
+            
+            <div class="prose prose-lg text-slate-600 max-w-none mb-12">
+                <p class="leading-relaxed">
+                    Berpikir komputasional (<em>Computational Thinking</em>) sangat penting karena membantumu menghadapi <strong>masalah yang kompleks</strong> dengan cara yang lebih terstruktur. Masalah kompleks adalah masalah yang sulit diselesaikan secara langsung karena melibatkan banyak hal atau memiliki banyak kemungkinan solusi.
+                </p>
+                
+                <div class="mt-6 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-800 mb-4 border-b pb-2">Perbandingan Jenis Masalah:</h4>
+                    <div class="grid md:grid-cols-2 gap-6 text-sm">
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-check-circle text-green-600"></i>
+                                <span class="font-bold text-green-800 text-base">Masalah Sederhana</span>
+                            </div>
+                            <p class="text-slate-700 mb-2">Penyebabnya tunggal, memiliki solusi yang pasti, dan dapat diselesaikan dengan satu langkah langsung tanpa perlu strategi khusus.</p>
+                            <em class="text-slate-500 text-xs block bg-white p-2 rounded border border-green-50">Contoh: Ban sepeda kempes, cukup dipompa atau ditambal.</em>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-100">
+                            <div class="flex items-center gap-2 mb-2">
+                                <i class="fas fa-exclamation-triangle text-red-600"></i>
+                                <span class="font-bold text-red-800 text-base">Masalah Kompleks</span>
+                            </div>
+                            <p class="text-slate-700 mb-2">Penyebabnya banyak dan saling terkait. Tidak ada satu solusi pasti yang langsung menyelesaikan semuanya. Membutuhkan analisis, strategi, dan pemecahan masalah yang sistematis.</p>
+                            <em class="text-slate-500 text-xs block bg-white p-2 rounded border border-red-50">Contoh: Mengatasi kemacetan lalu lintas kota, atau mengelola sampah plastik di sebuah wilayah.</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed 4 Pillars Section -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-slate-800 mb-2">4 Pilar Berpikir Komputasional</h3>
+                <p class="text-slate-600 mb-8">Untuk menyelesaikan masalah kompleks, kita menggunakan fondasi dari empat teknik dasar pemecahan masalah berikut:</p>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Pilar 1: Dekomposisi -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 card-hover flex flex-col h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-full bg-red-100 text-red-500 flex items-center justify-center shrink-0">
+                                <i class="fas fa-puzzle-piece text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-xl text-slate-800">1. Dekomposisi <br><span class="text-sm text-slate-500 font-normal">(Decomposition)</span></h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 flex-grow">
+                            Teknik memecah masalah besar, rumit, atau kompleks menjadi bagian-bagian (sub-masalah) yang lebih kecil, sederhana, dan mudah dikelola atau diselesaikan satu per satu.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-auto">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> Contoh Sehari-hari:</span>
+                            <p class="text-sm text-slate-700">
+                                Saat merencanakan <strong>acara perpisahan sekolah</strong>, acara tersebut terasa sangat membebani. Dengan dekomposisi, kamu memecahnya menjadi tugas kecil: (1) Menyusun daftar tamu, (2) Mencari lokasi, (3) Memesan konsumsi, dan (4) Menyusun susunan acara. Setiap bagian kini bisa ditugaskan ke orang berbeda dan lebih mudah diselesaikan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 2: Pengenalan Pola -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 card-hover flex flex-col h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-search text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-xl text-slate-800">2. Pengenalan Pola <br><span class="text-sm text-slate-500 font-normal">(Pattern Recognition)</span></h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 flex-grow">
+                            Kemampuan untuk mengidentifikasi persamaan, perbedaan, tren, atau keteraturan dalam data, masalah, atau sistem. Pola yang ditemukan membantu kita membuat prediksi atau menggunakan solusi yang pernah berhasil sebelumnya.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-auto">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> Contoh Sehari-hari:</span>
+                            <p class="text-sm text-slate-700">
+                                Saat kamu menyadari bahwa <strong>jalanan depan sekolah selalu macet setiap pukul 06.30 - 07.00 pagi</strong> di hari kerja. Karena kamu mengenali pola waktu kemacetan ini, solusi yang kamu buat adalah berangkat lebih awal pada pukul 06.15 atau mencari jalan tikus yang berbeda setiap pagi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 3: Abstraksi -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 card-hover flex flex-col h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-full bg-purple-100 text-purple-500 flex items-center justify-center shrink-0">
+                                <i class="fas fa-filter text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-xl text-slate-800">3. Abstraksi <br><span class="text-sm text-slate-500 font-normal">(Abstraction)</span></h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 flex-grow">
+                            Proses menyaring data dengan mengabaikan detail-detail yang tidak penting atau tidak relevan, dan hanya berfokus pada informasi inti yang sangat dibutuhkan untuk menyelesaikan masalah tersebut.
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-auto">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> Contoh Sehari-hari:</span>
+                            <p class="text-sm text-slate-700">
+                                Saat melihat <strong>peta jalur KRL atau TransJakarta</strong>. Peta tersebut adalah bentuk abstraksi. Peta itu mengabaikan detail aslinya seperti bentuk tikungan jalan yang sebenarnya, pepohonan, atau bangunan sekitar. Peta hanya menampilkan titik stasiun dan garis rute, karena informasi itulah yang paling penting bagi penumpang.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pilar 4: Algoritma -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 card-hover flex flex-col h-full">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                <i class="fas fa-list-ol text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-xl text-slate-800">4. Algoritma <br><span class="text-sm text-slate-500 font-normal">(Algorithm Design)</span></h3>
+                        </div>
+                        <p class="text-slate-600 mb-6 flex-grow">
+                            Menyusun instruksi atau langkah-langkah yang jelas, berurutan, dan logis untuk menyelesaikan masalah secara sistematis sehingga tujuan tercapai. Algoritma harus tidak ambigu (jelas).
+                        </p>
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 mt-auto">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 block"><i class="fas fa-lightbulb text-yellow-500 mr-1"></i> Contoh Sehari-hari:</span>
+                            <p class="text-sm text-slate-700">
+                                <strong>Resep membuat mie instan</strong> adalah sebuah algoritma. Ada langkah baku: (1) Rebus 400cc air hingga mendidih, (2) Masukkan mie selama 3 menit, (3) Siapkan bumbu di mangkuk, (4) Tuang mie beserta kuah ke mangkuk, (5) Aduk rata. Jika langkah diacak (misal, bumbu diseduh tanpa direbus airnya), hasilnya akan gagal.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-200 mb-24">
+
+        <!-- Section 2: Integrasi AI -->
+        <section id="integrasi-ai" class="scroll-mt-24 mb-24">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <div class="inline-flex w-16 h-16 rounded-2xl bg-indigo-100 text-indigo-600 items-center justify-center mb-4 shadow-sm border border-indigo-200">
+                    <i class="fas fa-brain text-2xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800 mb-4">Integrasi Kecerdasan Artifisial (AI)</h2>
+                <p class="text-slate-600">
+                    Berpikir komputasional dapat diintegrasikan dengan AI untuk menghasilkan solusi yang efisien melalui 4 kategori utama.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Perception -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-indigo-400 transition-colors">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-indigo-50 rounded-bl-full -mr-4 -mt-4 z-0 transition-transform group-hover:scale-110"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10 flex items-center gap-2">
+                        <i class="fas fa-satellite-dish text-indigo-500"></i> Perception
+                    </h3>
+                    <p class="text-sm text-slate-600 relative z-10">
+                        Pengumpulan dan pemrosesan data dari lingkungan (sensorik). Contoh: AI mengambil data real-time lalu lintas dari Google Maps API atau data cuaca BMKG.
+                    </p>
+                </div>
+
+                <!-- Data Representation -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-blue-400 transition-colors">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-blue-50 rounded-bl-full -mr-4 -mt-4 z-0 transition-transform group-hover:scale-110"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10 flex items-center gap-2">
+                        <i class="fas fa-project-diagram text-blue-500"></i> Data Rep.
+                    </h3>
+                    <p class="text-sm text-slate-600 relative z-10">
+                        Mengorganisasikan data menjadi format yang efisien. Contoh: Mengubah data jalan menjadi model Graf dengan bobot berupa waktu tempuh kemacetan.
+                    </p>
+                </div>
+
+                <!-- Reasoning -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-amber-400 transition-colors">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-amber-50 rounded-bl-full -mr-4 -mt-4 z-0 transition-transform group-hover:scale-110"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10 flex items-center gap-2">
+                        <i class="fas fa-cogs text-amber-500"></i> Reasoning
+                    </h3>
+                    <p class="text-sm text-slate-600 relative z-10">
+                        Proses pengambilan keputusan berbasis data. Contoh: Menggunakan algoritma (seperti Dijkstra atau A*) untuk memilih rute jalan paling cepat.
+                    </p>
+                </div>
+
+                <!-- Learning -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group hover:border-emerald-400 transition-colors">
+                    <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-50 rounded-bl-full -mr-4 -mt-4 z-0 transition-transform group-hover:scale-110"></div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-2 relative z-10 flex items-center gap-2">
+                        <i class="fas fa-chart-line text-emerald-500"></i> Learning
+                    </h3>
+                    <p class="text-sm text-slate-600 relative z-10">
+                        Sistem meningkatkan kinerjanya dari data historis. Contoh: AI belajar bahwa jam 06:30 jalan tertentu selalu macet, lalu menyesuaikan prediksinya esok hari.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-200 mb-24">
+
+        <!-- Section 3: Latihan / Uji Kompetensi -->
+        <section id="latihan" class="scroll-mt-24 mb-24">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600 shadow-sm border border-orange-200">
+                    <i class="fas fa-tasks text-xl"></i>
+                </div>
+                <h2 class="text-3xl font-bold text-slate-800">Uji Kompetensi</h2>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-200">
+                <h3 class="text-xl font-bold text-slate-800 mb-6 border-b pb-4">A. Pilihan Ganda</h3>
+                
+                <!-- Soal 1 -->
+                <div class="mb-8" id="q1-container">
+                    <p class="font-medium text-slate-700 mb-3 text-justify">
+                        1. Kamu tinggal di sebuah kota yang sering mengalami kemacetan di persimpangan jalan utama. Pemerintah kota ingin mengoptimalkan waktu lampu lalu lintas untuk mengurangi kemacetan. Kamu diminta merancang solusi dengan berpikir komputasional. Langkah pertama adalah menganalisis pola kemacetan berdasarkan data jumlah kendaraan per jam di setiap persimpangan. Setelah itu, kamu perlu membuat algoritma untuk mengatur durasi lampu hijau. Berdasarkan pendekatan berpikir komputasional, langkah yang paling tepat untuk dilakukan <strong>setelah</strong> mengumpulkan data jumlah kendaraan adalah ...
+                    </p>
+                    <div class="space-y-2 pl-4">
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q1" value="a" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">a. Membuat simulasi visualisasi kemacetan menggunakan perangkat lunak desain grafis.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q1" value="b" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">b. Menguraikan masalah menjadi langkah-langkah kecil dan menentukan hubungan antarvariabel seperti waktu tunggu dan jumlah kendaraan.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q1" value="c" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">c. Langsung menerapkan algoritma pengaturan lampu lalu lintas tanpa menguji validitas data.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q1" value="d" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">d. Mengumpulkan opini warga mengenai waktu lampu hijau yang ideal tanpa analisis data.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q1" value="e" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">e. Menentukan durasi menyalanya lampu lalu lintas.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="mb-8" id="q2-container">
+                    <p class="font-medium text-slate-700 mb-3 text-justify">
+                        2. Siti ditugaskan membuat rencana pengurangan sampah plastik di lingkungan sekolah. Ia mulai membagi tugas kepada anggota kelompoknya. Setelah itu, Siti mengamati bahwa sebagian besar sampah berasal dari kantin pada jam istirahat. Ia lalu menyusun langkah-langkah pengurangan plastik. Berdasarkan aktivitas tersebut, pernyataan yang paling tepat menggambarkan penerapan berpikir komputasional yang dilakukan Siti adalah ...
+                    </p>
+                    <div class="space-y-2 pl-4">
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q2" value="a" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">a. Siti menggunakan algoritma saat membagi tugas kepada teman-temannya secara merata.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q2" value="b" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">b. Siti menerapkan dekomposisi ketika menyusun langkah-langkah pengurangan sampah plastik.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q2" value="c" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">c. Siti menggunakan pengenalan pola saat mengamati kebiasaan membuang sampah di sekolah.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q2" value="d" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">d. Siti menggunakan abstraksi saat mendata jenis sampah.</span>
+                        </label>
+                        <label class="flex p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+                            <input type="radio" name="q2" value="e" class="mt-1 mr-3 text-blue-600 focus:ring-blue-500">
+                            <span class="text-sm text-slate-600">e. Siti menerapkan semua aspek berpikir komputasional secara terpadu dalam menyelesaikan masalah.</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button onclick="checkAnswers()" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-medium transition-colors shadow-sm">
+                    Cek Jawaban Pilihan Ganda
+                </button>
+                <div id="quiz-result" class="mt-4 hidden p-4 rounded-lg"></div>
+
+                <h3 class="text-xl font-bold text-slate-800 mt-12 mb-6 border-b pb-4">B. Soal Uraian</h3>
+                <div class="space-y-6">
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <p class="font-medium text-slate-700 mb-2">1. Pengelolaan Sampah Sekolah</p>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Masalah sampah di lingkungan sekolah sering menjadi tantangan. Sebagai peserta didik yang memahami berpikir komputasional, jelaskan caramu merancang solusi masalah sampah tersebut dengan menggunakan <strong>empat pilar berpikir komputasional</strong>. Sertakan contoh konkret di setiap pilar.
+                        </p>
+                        <textarea class="w-full h-32 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none" placeholder="Tulis jawabanmu di sini..."></textarea>
+                    </div>
+                    
+                    <div class="bg-slate-50 p-6 rounded-xl border border-slate-200">
+                        <p class="font-medium text-slate-700 mb-2">2. Proyek Mini: Simulasi Rute Tercepat</p>
+                        <p class="text-sm text-slate-600 mb-4">
+                            Buatlah proyek mini dengan judul, "Simulasi Menentukan Rute Tercepat ke Sekolah". Terapkan prinsip: (1) Pisahkan masalahnya, (2) Kenali polanya, (3) Abstraksikan data penting, (4) Rancang algoritma.
+                        </p>
+                        <textarea class="w-full h-32 p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none" placeholder="Tulis ringkasan rencanamu di sini..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Refleksi -->
+        <section id="refleksi" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-slate-800 to-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 opacity-10">
+                    <i class="fas fa-quote-right text-9xl -mt-10 -mr-10"></i>
+                </div>
+                
+                <h2 class="text-3xl font-bold mb-2 flex items-center gap-3 relative z-10">
+                    <i class="fas fa-journal-whills text-cyan-400"></i> Refleksi Pembelajaran
+                </h2>
+                <p class="text-slate-300 mb-8 relative z-10">Luangkan waktu sejenak untuk merenung dan menjawab pertanyaan berikut di buku catatan atau di bawah ini secara jujur. Ini tidak dinilai benar/salah, namun membantumu memahami perkembangan belajarmu.</p>
+
+                <div class="space-y-6 relative z-10">
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
+                        <h4 class="font-bold text-cyan-300 mb-2">1. Pemahaman Baru</h4>
+                        <p class="text-sm text-slate-300 mb-3">Hal atau konsep apa yang paling menarik yang kamu pelajari di bab ini? Mengapa kamu menganggapnya menarik atau penting?</p>
+                        <input type="text" class="w-full bg-slate-800/50 border border-slate-600 rounded-lg p-2 text-white placeholder-slate-500 focus:ring-cyan-500 focus:border-cyan-500 outline-none" placeholder="Jawabanmu...">
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
+                        <h4 class="font-bold text-cyan-300 mb-2">2. Penerapan dalam Kehidupan</h4>
+                        <p class="text-sm text-slate-300 mb-3">Apakah sekarang kamu paham mengapa masalah kompleks lebih mudah diselesaikan dengan berpikir komputasional? Beri 1 contoh situasi nyata dan hubungannya.</p>
+                        <input type="text" class="w-full bg-slate-800/50 border border-slate-600 rounded-lg p-2 text-white placeholder-slate-500 focus:ring-cyan-500 focus:border-cyan-500 outline-none" placeholder="Jawabanmu...">
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl border border-white/20">
+                        <h4 class="font-bold text-cyan-300 mb-2">3. Tantangan</h4>
+                        <p class="text-sm text-slate-300 mb-3">Adakah topik yang masih membuatmu bingung? Bagaimana rencanamu mencari tahu? Apakah bab ini memunculkan minatmu di bidang AI/Pemrograman?</p>
+                        <input type="text" class="w-full bg-slate-800/50 border border-slate-600 rounded-lg p-2 text-white placeholder-slate-500 focus:ring-cyan-500 focus:border-cyan-500 outline-none" placeholder="Jawabanmu...">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-10 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="text-center md:text-left mb-4 md:mb-0">
+                <p class="font-bold text-slate-300">Informatika Kelas X</p>
+                <p class="text-sm">Bab 1: Berpikir Komputasional & AI</p>
+            </div>
+            <div class="text-sm text-slate-500">
+                Berdasarkan Buku Siswa KKA Kelas X (2025)
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Quiz Checker Logic
+        function checkAnswers() {
+            const ans1 = document.querySelector('input[name="q1"]:checked');
+            const ans2 = document.querySelector('input[name="q2"]:checked');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            let score = 0;
+            let feedback = [];
+
+            if (ans1 && ans1.value === 'b') {
+                score++;
+                feedback.push("Soal 1 Benar! Menganalisis pola dan menguraikan masalah adalah langkah logis setelah pengumpulan data (Dekomposisi & Pengenalan Pola).");
+            } else {
+                feedback.push("Soal 1 Salah. Jawaban yang tepat adalah B.");
+            }
+
+            if (ans2 && (ans2.value === 'e' || ans2.value === 'c')) {
+                // Buku mencatat Siti menggunakan pola, dekomposisi, abstraksi, dan algoritma. 
+                // E adalah rangkuman paling tepat atau C yang spesifik untuk kebiasaan. 
+                score++;
+                feedback.push("Soal 2 Benar! Siti menerapkan semua aspek pilar CT secara terpadu.");
+            } else {
+                feedback.push("Soal 2 Kurang tepat. Coba perhatikan lagi bahwa Siti membagi tugas (dekomposisi), mengamati kebiasaan (pola), dan menyusun langkah (algoritma). Jadi ia menerapkan semua pilar secara terpadu.");
+            }
+
+            resultDiv.classList.remove('hidden', 'bg-green-100', 'bg-red-100', 'text-green-800', 'text-red-800');
+            
+            if(score === 2) {
+                resultDiv.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
+                resultDiv.innerHTML = `<h4 class="font-bold mb-2"><i class="fas fa-check-circle"></i> Sempurna! (Skor: 2/2)</h4>`;
+            } else {
+                resultDiv.classList.add('bg-amber-100', 'text-amber-800', 'border', 'border-amber-300');
+                resultDiv.innerHTML = `<h4 class="font-bold mb-2"><i class="fas fa-info-circle"></i> Hasil (Skor: ${score}/2)</h4>`;
+            }
+
+            resultDiv.innerHTML += `<ul class="list-disc pl-5 text-sm space-y-1"><li>${feedback[0]}</li><li>${feedback[1]}</li></ul>`;
+        }
+    </script>
+</body>
+</html>
